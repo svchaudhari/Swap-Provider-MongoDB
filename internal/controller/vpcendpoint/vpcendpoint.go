@@ -17,10 +17,10 @@ import (
 	"github.com/crossplane/crossplane-runtime/pkg/reconciler/managed"
 	"github.com/crossplane/crossplane-runtime/pkg/resource"
 
-	"github.com/svchaudhari/provider-mongodb-swap/apis/connectivity/v1alpha1"
-	apisv1alpha1 "github.com/svchaudhari/provider-mongodb-swap/apis/v1alpha1"
-	"github.com/svchaudhari/provider-mongodb-swap/internal/clients/aws"
-	svc "github.com/svchaudhari/provider-mongodb-swap/internal/clients/connectivity"
+	"github.com/svchaudhari/Swap-Provider-MongoDB/apis/connectivity/v1alpha1"
+	apisv1alpha1 "github.com/svchaudhari/Swap-Provider-MongoDB/apis/v1alpha1"
+	"github.com/svchaudhari/Swap-Provider-MongoDB/internal/clients/aws"
+	svc "github.com/svchaudhari/Swap-Provider-MongoDB/internal/clients/connectivity"
 )
 
 const (

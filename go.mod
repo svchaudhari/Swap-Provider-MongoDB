@@ -1,4 +1,4 @@
-module github.com/svchaudhari/provider-mongodb-swap
+module github.com/svchaudhari/Swap-Provider-MongoDB
 
 go 1.22
 
