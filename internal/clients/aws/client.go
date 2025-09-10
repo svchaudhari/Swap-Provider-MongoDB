@@ -13,14 +13,14 @@ import (
 	"github.com/pkg/errors"
 )
 
-// Client wraps AWS services for KMS and Secrets Manager operations
+// Client wraps AWS services for KMS and Secrets Manager operations.
 type Client struct {
 	KMSClient            *kms.Client
 	SecretsManagerClient *secretsmanager.Client
 	Region               string
 }
 
-// MongoDBAPICredentials represents the structure of MongoDB API credentials
+// MongoDBAPICredentials represents the structure of MongoDB API credentials.
 type MongoDBAPICredentials struct {
 	PublicKey  string   `json:"publicKey"`
 	PrivateKey string   `json:"privateKey"`
@@ -29,7 +29,7 @@ type MongoDBAPICredentials struct {
 	CreatedAt  string   `json:"createdAt,omitempty"`
 }
 
-// NewClient creates a new AWS client with KMS and Secrets Manager services
+// NewClient creates a new AWS client with KMS and Secrets Manager services.
 func NewClient(ctx context.Context, region string) (*Client, error) {
 	cfg, err := config.LoadDefaultConfig(ctx, config.WithRegion(region))
 	if err != nil {
@@ -42,7 +42,7 @@ func NewClient(ctx context.Context, region string) (*Client, error) {
 	}, nil
 }
 
-// PutSecret creates or updates a MongoDB API key secret in AWS Secrets Manager
+// PutSecret creates or updates a MongoDB API key secret in AWS Secrets Manager.
 func (c *Client) PutSecret(ctx context.Context, secretName string, creds MongoDBAPICredentials, kmsKeyID *string) (string, error) {
 	data, err := json.Marshal(creds)
 	if err != nil {
@@ -67,7 +67,7 @@ func (c *Client) PutSecret(ctx context.Context, secretName string, creds MongoDB
 	if err != nil {
 		var existsErr *smtypes.ResourceExistsException
 		if errors.As(err, &existsErr) {
-			// Secret exists, update
+			// Secret exists, update it
 			updateInput := &secretsmanager.UpdateSecretInput{
 				SecretId:     aws.String(secretName),
 				SecretString: aws.String(string(data)),
@@ -87,7 +87,7 @@ func (c *Client) PutSecret(ctx context.Context, secretName string, creds MongoDB
 	return aws.ToString(resp.ARN), nil
 }
 
-// GetSecret retrieves and decrypts a secret from AWS Secrets Manager
+// GetSecret retrieves and decrypts a secret from AWS Secrets Manager.
 func (c *Client) GetSecret(ctx context.Context, secretName string) (*MongoDBAPICredentials, error) {
 	input := &secretsmanager.GetSecretValueInput{
 		SecretId: aws.String(secretName),
@@ -107,14 +107,14 @@ func (c *Client) GetSecret(ctx context.Context, secretName string) (*MongoDBAPIC
 	return &creds, nil
 }
 
-// DescribeSecret returns secret metadata including ARN
+// DescribeSecret returns secret metadata including ARN.
 func (c *Client) DescribeSecret(ctx context.Context, secretName string) (*secretsmanager.DescribeSecretOutput, error) {
 	return c.SecretsManagerClient.DescribeSecret(ctx, &secretsmanager.DescribeSecretInput{
 		SecretId: aws.String(secretName),
 	})
 }
 
-// DeleteSecret deletes a secret from AWS Secrets Manager
+// DeleteSecret deletes a secret from AWS Secrets Manager.
 func (c *Client) DeleteSecret(ctx context.Context, secretName string, forceDelete bool) error {
 	input := &secretsmanager.DeleteSecretInput{
 		SecretId: aws.String(secretName),

@@ -1,7 +1,7 @@
 apiVersion: organization.mongodb.allianz.io/v1alpha1
 kind: Organization
 metadata:
-  name: test-v5
+  name: test-10
   annotations:
     crossplane.io/external-name: "" # Will be populated by controller
 spec:
@@ -15,7 +15,7 @@ spec:
     # ELIMINATES ALL Kubernetes secret references
     awsSecretsConfig:
       region: "eu-central-1"
-      secretName: "test-v5" # Optional, auto-generated if not specified
+      secretName: "test-10" # Optional, auto-generated if not specified
       kmsKeyId: "arn:aws:kms:eu-central-1:574393511634:key/90e55f32-aed0-4089-861b-6c2cc635529f" # Optional
   providerConfigRef:
     name: atlas-provider-aws-only

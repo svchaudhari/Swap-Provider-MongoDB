@@ -28,6 +28,9 @@ spec:
     - jsonPath: .status.atProvider.orgID
       name: ORG-ID
       type: string
+    - jsonPath: .status.atProvider.secretName
+      name: SECRET-NAME
+      type: string
     - jsonPath: .status.atProvider.secretARN
       name: SECRET-ARN
       type: string
@@ -37,9 +40,8 @@ spec:
     name: v1alpha1
     schema:
       openAPIV3Schema:
-        description: |-
-          Organization manages MongoDB Atlas organizations with AWS-only credential storage.
-          Crossplane will create the org, generate an API key, and store it in AWS Secrets Manager.
+        description: Organization manages MongoDB Atlas organizations with AWS-only
+          credential storage.
         properties:
           apiVersion:
             description: |-
@@ -80,13 +82,11 @@ spec:
                   an Organization.
                 properties:
                   apiKey:
-                    description: Initial API Key configuration for the organization
+                    description: OrganizationAPIKey defines the initial API key details.
                     properties:
                       description:
-                        description: Description of the API key
                         type: string
                       roles:
-                        description: Roles assigned to the API key
                         items:
                           type: string
                         type: array
@@ -95,28 +95,25 @@ spec:
                     - roles
                     type: object
                   awsSecretsConfig:
-                    description: AWS Secrets Manager configuration where the API key
-                      will be stored
+                    description: AWSSecretsManagerReference defines AWS Secrets Manager
+                      configuration
                     properties:
                       kmsKeyId:
-                        description: |-
-                          AWS KMS Key ID for encryption (optional).
-                          If not provided, AWS default KMS key is used.
+                        description: AWS KMS Key ID for encryption (optional).
                         type: string
                       region:
                         description: AWS Region where the secret is stored
                         type: string
                       secretName:
                         description: |-
-                          AWS Secrets Manager secret name (required).
-                          The controller will update the corresponding Secret value with
-                          the Atlas API key after organization creation.
+                          SecretName is just the short org identifier (e.g., "test-org").
+                          The controller will prepend "product/mongodb/".
+                          If omitted, defaults to metadata.name.
                         type: string
                     required:
                     - region
                     type: object
                   ownerID:
-                    description: Atlas OwnerID (user who will own this organization)
                     type: string
                 required:
                 - apiKey
@@ -336,21 +333,17 @@ spec:
                   an Organization.
                 properties:
                   createdAt:
-                    description: Timestamp of creation
                     format: date-time
                     type: string
                   kmsKeyID:
-                    description: AWS KMS Key ID used for secret encryption (if applicable)
                     type: string
                   orgID:
-                    description: MongoDB Atlas Organization ID
                     type: string
                   orgName:
-                    description: MongoDB Atlas Organization Name
                     type: string
                   secretARN:
-                    description: ARN of the AWS Secrets Manager secret where credentials
-                      are stored
+                    type: string
+                  secretName:
                     type: string
                 type: object
               conditions:
