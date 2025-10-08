@@ -24,9 +24,9 @@ type Client struct {
 type MongoDBAPICredentials struct {
 	PublicKey  string   `json:"publicKey"`
 	PrivateKey string   `json:"privateKey"`
-	OrgID      string   `json:"orgId"`
-	Roles      []string `json:"roles"`
-	CreatedAt  string   `json:"createdAt,omitempty"`
+//	OrgID      string   `json:"orgId"`
+//	Roles      []string `json:"roles"`
+//	CreatedAt  string   `json:"createdAt,omitempty"`
 }
 
 // NewClient creates a new AWS client with KMS and Secrets Manager services.
@@ -43,7 +43,7 @@ func NewClient(ctx context.Context, region string) (*Client, error) {
 }
 
 // PutSecret creates or updates a MongoDB API key secret in AWS Secrets Manager.
-func (c *Client) PutSecret(ctx context.Context, secretName string, creds MongoDBAPICredentials, kmsKeyID *string) (string, error) {
+func (c *Client) PutSecret(ctx context.Context, secretName string, creds MongoDBAPICredentials,orgID string, kmsKeyID *string) (string, error) {
 	data, err := json.Marshal(creds)
 	if err != nil {
 		return "", errors.Wrap(err, "cannot marshal MongoDB credentials")
@@ -52,10 +52,10 @@ func (c *Client) PutSecret(ctx context.Context, secretName string, creds MongoDB
 	input := &secretsmanager.CreateSecretInput{
 		Name:         aws.String(secretName),
 		SecretString: aws.String(string(data)),
-		Description:  aws.String(fmt.Sprintf("MongoDB API credentials for organization %s", creds.OrgID)),
+		Description:  aws.String(fmt.Sprintf("MongoDB API credentials for organization %s", OrgID)),
 		Tags: []smtypes.Tag{
 			{Key: aws.String("Provider"), Value: aws.String("mongodb-crossplane")},
-			{Key: aws.String("OrgID"), Value: aws.String(creds.OrgID)},
+			{Key: aws.String("OrgID"), Value: aws.String(OrgID)},
 			{Key: aws.String("CreatedBy"), Value: aws.String("crossplane-mongodb-provider")},
 		},
 	}
