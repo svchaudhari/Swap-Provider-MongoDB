@@ -1,12 +1,12 @@
 apiVersion: organization.mongodb.allianz.io/v1alpha1
 kind: Organization
 metadata:
-  name: test-10
+  name: swap-v3
   annotations:
     crossplane.io/external-name: "" # Will be populated by controller
 spec:
   forProvider:
-    ownerID: "6087b30e06d98531352e4283" #"68933765952cea244d470efb" #616eafd9ec5b4a51a7c208db # Replace with your MongoDB Atlas user ID
+    ownerID: "68933765952cea244d470efb"#"6087b30e06d98531352e4283" #"68933765952cea244d470efb" #616eafd9ec5b4a51a7c208db # Replace with your MongoDB Atlas user ID
     apiKey:
       description: "Pure AWS organization API key - no Kubernetes secrets"
       roles:
@@ -15,8 +15,8 @@ spec:
     # ELIMINATES ALL Kubernetes secret references
     awsSecretsConfig:
       region: "eu-central-1"
-      secretName: "test-10" # Optional, auto-generated if not specified
-      kmsKeyId: "arn:aws:kms:eu-central-1:574393511634:key/90e55f32-aed0-4089-861b-6c2cc635529f" # Optional
+      secretName: "swap-v3" # Optional, auto-generated if not specified
+      kmsKeyId: "arn:aws:kms:eu-central-1:198927051560:key/50aed21c-4e38-4e62-9907-f35911304563" # Optional
   providerConfigRef:
     name: atlas-provider-aws-only
   deletionPolicy: Delete

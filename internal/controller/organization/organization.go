@@ -173,10 +173,10 @@ func (c *external) Create(ctx context.Context, mg resource.Managed) (managed.Ext
 	creds := awsclient.MongoDBAPICredentials{
 		PublicKey:  apiKey.PublicKey,
 		PrivateKey: apiKey.PrivateKey,
-		OrgID:      org.ID,
-		Roles:      cr.Spec.ForProvider.APIKey.Roles,
+//		OrgID:      org.ID,
+//		Roles:      cr.Spec.ForProvider.APIKey.Roles,
 	}
-	arn, err := c.awsClient.PutSecret(ctx, secretName, creds, cr.Spec.ForProvider.AWSSecretsConfig.KMSKeyID)
+	arn, err := c.awsClient.PutSecret(ctx, secretName, creds, org.ID, cr.Spec.ForProvider.AWSSecretsConfig.KMSKeyID)
 	if err != nil {
 		return managed.ExternalCreation{}, errors.Wrap(err, "failed to put secret")
 	}
